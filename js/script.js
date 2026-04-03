@@ -18,13 +18,22 @@ const observer = new IntersectionObserver(
   },
   {
     threshold: 0.2,
-  },
+  }
 );
 
 document.querySelectorAll(".fade-scroll").forEach((el) => {
   observer.observe(el);
 });
 
-window.addEventListener("scroll", showOnScroll);
+const toggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav-menu");
 
-showOnScroll();
+toggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+
+document.querySelectorAll("#nav-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("active");
+  });
+});
